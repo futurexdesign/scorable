@@ -308,6 +308,8 @@ export const useGameStore = defineStore('game', () => {
     if (!g) return
     pendingEnd.value = null
     if (g.status === 'ended') {
+      // The result may change (or the game may be abandoned), so drop it from stats until it ends again.
+      useStatsStore().removeGame(g.id)
       g.status = 'playing'
       g.endedAt = null
       g.endAdjustments = null
@@ -345,6 +347,11 @@ export const useGameStore = defineStore('game', () => {
     game.value = null
     save(null)
   }
+
+
+  // Re-raise an end-of-game prompt that was pending when the page was reloaded.
+  const restoredLast = game.value?.status === 'playing' ? game.value.moves.at(-1) : undefined
+  if (restoredLast) updatePendingEnd(restoredLast.playerId)
 
   return {
     game,

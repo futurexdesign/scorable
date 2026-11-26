@@ -260,7 +260,7 @@ describe('game store', () => {
     expect(stats.history.map((g) => g.gameId)).toEqual(['g-end'])
   })
 
-  it('first undo after ending reopens the game; later undos pop moves; stats stay recorded once', async () => {
+  it('first undo after ending reopens the game and removes it from stats; later undos pop moves', async () => {
     const store = await readyStore()
     store.commitPlay(H8, 'across', 'CAT')
     expect(store.endGame(null, null)).toBeNull()
@@ -270,6 +270,7 @@ describe('game store', () => {
     expect(stats.history).toHaveLength(1)
 
     store.undo()
+    expect(stats.history).toHaveLength(0)
     expect(store.game!.status).toBe('playing')
     expect(store.game!.endedAt).toBeNull()
     expect(store.game!.moves).toHaveLength(1)
@@ -280,6 +281,21 @@ describe('game store', () => {
 
     store.endGame(null, null)
     expect(stats.history).toHaveLength(1)
+  })
+
+  it('re-raises a pending went-out prompt after a reload', async () => {
+    const store = await endgameStore()
+    store.commitPlay({ row: 6, col: 0 }, 'across', 'CAT', { override: true })
+    expect(store.pendingEnd).toEqual({ reason: 'wentOut', playerId: 'a' })
+    setActivePinia(createPinia())
+    expect(useGameStore().pendingEnd).toEqual({ reason: 'wentOut', playerId: 'a' })
+  })
+
+  it('rejects a went-out player who still has tiles', async () => {
+    const store = await readyStore()
+    const [ann] = store.players
+    expect(store.endGame({ [ann!.id]: '' }, ann!.id)).toMatch(/go out/)
+    expect(store.isPlaying).toBe(true)
   })
 
   it('stores wentOutId without adjustments when racks are null', async () => {

@@ -32,7 +32,7 @@ export function rackValue(letters: string): number {
  * Validate end-of-game rack entries (player id -> letters, '?' = blank).
  * Returns null if OK, else a letter-focused error message. Checks:
  *   - only A–Z and '?' (case-insensitive, whitespace ignored)
- *   - the player who went out (wentOutId) must have an empty entry
+ *   - the player who went out (wentOutId) must actually have gone out (hasGoneOut) and have an empty entry
  *   - each player's letter count <= their tracked rack size (bag.racks)
  *   - combined letters across all players do not exceed unseenCounts(moves) per letter
  */
@@ -49,6 +49,10 @@ export function validateRemainingRacks(
     if (bad !== undefined) {
       return `Racks may contain only letters A–Z and ? for a blank ("${bad}" is not allowed).`
     }
+  }
+
+  if (wentOutId !== null && !hasGoneOut(bag, wentOutId)) {
+    return 'A player can only go out after the bag is empty and they have played their last tile.'
   }
 
   for (const [id, letters] of entries) {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { normalizeName } from '../stores/stats'
 
 const props = defineProps<{ modelValue: boolean; initialNames?: string[] }>()
 const emit = defineEmits<{
@@ -37,7 +38,7 @@ watch(
   { immediate: true },
 )
 
-const norm = (s: string) => s.trim().toLowerCase()
+const norm = normalizeName
 
 const duplicates = computed(() => {
   const seen = new Map<string, number>()

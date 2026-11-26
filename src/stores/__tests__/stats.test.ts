@@ -76,7 +76,7 @@ describe('useStatsStore', () => {
     expect(store.history[1].bestMove).toEqual({ word: 'QUIZ', score: 60, playerName: 'Alice' })
 
     const alice = store.players['alice']
-    expect(alice.name).toBe('alice ')
+    expect(alice.name).toBe('alice')
     expect(alice.gamesPlayed).toBe(2)
     expect(alice.wins).toBe(1)
     expect(alice.totalPoints).toBe(500)
@@ -120,7 +120,7 @@ describe('useStatsStore', () => {
     const store = useStatsStore()
     store.recordGame(game('g1', [player('p1', 'Ann', 100)], ['p1']))
     expect(localStorage.getItem(HISTORY_KEY)).not.toBeNull()
-    expect(localStorage.getItem(PLAYER_STATS_KEY)).not.toBeNull()
+    expect(localStorage.getItem(PLAYER_STATS_KEY)).toBeNull() // legacy key, no longer written
 
     setActivePinia(createPinia())
     const reloaded = useStatsStore()
@@ -169,4 +169,25 @@ describe('useStatsStore', () => {
     // Xe: 1 win / 1 game; Yu: 1 win / 3 games; Zed: 1 win / 1 game
     expect(store.playerList.map((p) => p.name)).toEqual(['Yu', 'Xe', 'Zed'])
   })
+
+  it('re-recording a game replaces it instead of double counting', () => {
+    const store = useStatsStore()
+    store.recordGame(game('g1', [player('p1', 'Ann', 300), player('p2', 'Bo', 280, { rank: 2 })], ['p1']))
+    store.recordGame(game('g1', [player('p2', 'Bo', 320), player('p1', 'Ann', 300, { rank: 2 })], ['p2']))
+    expect(store.history).toHaveLength(1)
+    expect(store.players['ann']).toMatchObject({ gamesPlayed: 1, wins: 0, totalPoints: 300 })
+    expect(store.players['bo']).toMatchObject({ gamesPlayed: 1, wins: 1, totalPoints: 320 })
+  })
+
+  it('removeGame drops the game from history and player stats', () => {
+    const store = useStatsStore()
+    store.recordGame(game('g1', [player('p1', 'Ann', 100)], ['p1']))
+    store.recordGame(game('g2', [player('p1', 'Ann', 50)], ['p1']))
+    store.removeGame('g1')
+    expect(store.history.map((g) => g.gameId)).toEqual(['g2'])
+    expect(store.players['ann']).toMatchObject({ gamesPlayed: 1, wins: 1, totalPoints: 50, highGame: 50 })
+    setActivePinia(createPinia())
+    expect(useStatsStore().history).toHaveLength(1)
+  })
 })
+

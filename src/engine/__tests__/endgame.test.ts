@@ -60,6 +60,11 @@ describe('validateRemainingRacks', () => {
   it('accepts valid entries (case/space-insensitive, missing entries allowed)', () => {
     expect(validateRemainingRacks(moves, bag, { a: '', b: 'a e ?', c: 'z' }, 'a')).toBeNull()
     expect(validateRemainingRacks(moves, bag, {}, null)).toBeNull()
+  })
+
+  it('rejects a went-out player unless the bag and their rack are empty', () => {
+    expect(validateRemainingRacks(moves, bag, { b: 'a' }, 'b')).toMatch(/go out/)
+    expect(validateRemainingRacks(moves, { bag: 2, racks: { a: 0, b: 3 } }, {}, 'a')).toMatch(/go out/)
     expect(validateRemainingRacks(moves, bag, { b: 'EEE', c: 'EEEE' }, null)).toBeNull()
   })
 

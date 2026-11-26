@@ -198,7 +198,7 @@ const canPlay = computed(() => !!okPreview.value)
         </template>
       </v-tooltip>
       <v-spacer />
-      <v-btn variant="text" prepend-icon="mdi-undo" @click="emit('undo')">Undo</v-btn>
+      <v-btn variant="text" prepend-icon="mdi-undo" :disabled="!store.game?.moves.length" @click="emit('undo')">Undo</v-btn>
     </div>
 
     <v-dialog :model-value="confirmAction !== null" max-width="360" @update:model-value="confirmAction = null">
