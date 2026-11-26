@@ -66,7 +66,6 @@ function arrowFor(r: number, c: number): Direction | null {
 <style scoped>
 .sb-board-wrap {
   width: 100%;
-  max-width: 760px;
   min-width: 0;
   margin: 0 auto;
   container-type: inline-size;

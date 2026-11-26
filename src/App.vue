@@ -198,14 +198,14 @@ function undoOk() {
             :interactive="store.isPlaying"
             @cell-click="onCell"
           />
+        </section>
+        <aside class="side-region">
           <WordEntry
             v-if="store.isPlaying"
             v-model:selection="selection"
             @preview="onPreview"
             @undo="showUndo = true"
           />
-        </section>
-        <aside class="side-region">
           <Scoreboard
             :players="store.players"
             :scores="store.scores"

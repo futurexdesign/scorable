@@ -2,9 +2,9 @@ html, body { margin: 0; height: 100%; }
 
 :root { font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif; }
 html, body { overflow-x: hidden; }
-.layout { display: flex; gap: 16px; padding: 16px; align-items: flex-start; max-width: 1400px; margin: 0 auto; }
+.layout { display: flex; gap: 16px; padding: 16px; align-items: flex-start; max-width: 1800px; margin: 0 auto; }
 .board-region { flex: 1 1 auto; min-width: 0; }
-.side-region { flex: 0 0 270px; min-width: 0; }
+.side-region { flex: 0 0 320px; min-width: 0; }
 .empty-state { max-width: 520px; margin: 0 auto; padding: 72px 16px; text-align: center; }
 .stats-wrap { max-width: 1000px; margin: 0 auto; }
 .app-title { font-weight: 700; letter-spacing: 0.04em; }
@@ -12,7 +12,8 @@ html, body { overflow-x: hidden; }
   .layout { flex-direction: column; align-items: stretch; padding: 8px; }
   .side-region { flex: 1 1 auto; width: 100%; }
 }
-/* Keep the board and word entry on one screen on short desktop viewports. */
+/* Two columns: the board fills the viewport height (48px compact app bar + 32px layout padding). */
 @media (min-width: 901px) {
-  .layout .board-region .sb-board-wrap { max-width: min(760px, max(420px, calc(100dvh - 340px))); }
+  .layout .board-region .sb-board-wrap { max-width: calc(100dvh - 48px - 32px); }
+  .layout .side-region .word-entry { margin-top: 0; margin-bottom: 16px; }
 }
