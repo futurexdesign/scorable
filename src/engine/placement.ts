@@ -1,4 +1,6 @@
 // OWNER: Task A
+import { getTile, isBoardEmpty, inBounds, sameCoord, step } from './board'
+import { CENTER, coordLabel } from './constants'
 import type { Board, Coord, Direction, PlacedTile } from './types'
 
 export type PlacementResult =
@@ -12,6 +14,8 @@ export type PlacementResult =
       /** Human-readable reason, e.g. 'Square H8 already has R, not T'. Uses coordLabel(). */
       error: string
     }
+
+const fail = (error: string): PlacementResult => ({ ok: false, error })
 
 /**
  * Turn the typed word into tile placements.
@@ -43,6 +47,53 @@ export function resolvePlacement(
   typed: string,
   maxTiles: number,
 ): PlacementResult {
-  void board; void anchor; void dir; void typed; void maxTiles
-  throw new Error('TODO')
+  if (typed.length === 0) return fail('Type a word to play')
+  if (!/^[A-Za-z]+$/.test(typed)) return fail('The word can only contain letters A–Z')
+  if (!inBounds(anchor.row, anchor.col)) return fail('The starting square is off the board')
+
+  const span = [...typed].map((_, i) => step(anchor, dir, i))
+  const end = span[span.length - 1]
+  if (!inBounds(end.row, end.col)) return fail('The word runs off the board')
+
+  const tiles: PlacedTile[] = []
+  let throughExisting = false
+  for (let i = 0; i < span.length; i++) {
+    const { row, col } = span[i]
+    const ch = typed[i]
+    const letter = ch.toUpperCase()
+    const existing = getTile(board, row, col)
+    if (existing) {
+      if (existing.letter !== letter) {
+        return fail(`Square ${coordLabel(span[i])} already has ${existing.letter}, not ${letter}`)
+      }
+      throughExisting = true
+    } else {
+      tiles.push({ row, col, letter, blank: ch !== letter })
+    }
+  }
+
+  if (tiles.length === 0) return fail('The word must place at least one new tile')
+  if (tiles.length > maxTiles) {
+    return fail(`You only have ${maxTiles} tile${maxTiles === 1 ? '' : 's'} on your rack`)
+  }
+
+  if (isBoardEmpty(board)) {
+    if (typed.length < 2) return fail('The first word must be at least 2 letters long')
+    if (!span.some((c) => sameCoord(c, CENTER))) {
+      return fail(`The first word must cover the centre square (${coordLabel(CENTER)})`)
+    }
+  } else if (!throughExisting && !tiles.some((t) => touchesExisting(board, t))) {
+    return fail('The word must connect to tiles already on the board')
+  }
+
+  return { ok: true, tiles }
+}
+
+function touchesExisting(board: Board, { row, col }: Coord): boolean {
+  return [
+    [row - 1, col],
+    [row + 1, col],
+    [row, col - 1],
+    [row, col + 1],
+  ].some(([r, c]) => getTile(board, r, c) !== null)
 }
