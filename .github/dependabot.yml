@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      vue-ecosystem:
+        patterns: ["vue", "vue-tsc", "@vue/*", "@vitejs/*", "vuetify", "vite-plugin-vuetify", "pinia", "vite"]
+      lint:
+        patterns: ["eslint", "eslint-*", "@vue/eslint-*", "typescript-eslint", "typescript"]
+      test:
+        patterns: ["vitest", "jsdom", "playwright", "@vue/test-utils"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
