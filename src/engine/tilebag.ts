@@ -79,7 +79,7 @@ function overUseMessage(placing: number, setCount: number, onBoard: number, key:
   return `${placingPhrase}, but only ${left} of the set's ${setCount} ${left === 1 ? 'is' : 'are'} not already on the board.`
 }
 
-const BLANK_HINT = ' If a blank was used, type it in lowercase.'
+const BLANK_HINT = ' If a blank was used, tap the tile to mark it as a blank.'
 
 /**
  * Check that `newTiles` can exist given the tiles already on the board.
@@ -87,7 +87,7 @@ const BLANK_HINT = ' If a blank was used, type it in lowercase.'
  *   "The set has only 1 X tile, and it's already on the board."
  *   "The set has only 2 blank tiles and both are already on the board."
  * When a normal letter is exhausted but a blank is still unseen, appends a hint:
- *   " If a blank was used, type it in lowercase."
+ *   " If a blank was used, tap the tile to mark it as a blank."
  * Counts the new tiles cumulatively (placing two Zs is an error even if none is on the board).
  */
 export function checkTileAvailability(moves: readonly Move[], newTiles: readonly Tile[]): string | null {

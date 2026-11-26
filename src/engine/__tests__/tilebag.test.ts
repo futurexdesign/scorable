@@ -8,7 +8,7 @@ import { exchange, pass, play, players } from './helpers'
 const playN = (id: string, n: number) => play(id, 'A1', 'across', 'E'.repeat(n))
 const t = (letter: string, blank = false): Tile => ({ letter, blank })
 
-const HINT = ' If a blank was used, type it in lowercase.'
+const HINT = ' If a blank was used, tap the tile to mark it as a blank.'
 
 describe('boardLetterCounts / unseenCounts', () => {
   it('has all 27 keys at zero / full counts for an empty board', () => {
