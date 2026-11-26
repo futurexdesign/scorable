@@ -8,6 +8,8 @@ import '../styles/tiles.css'
 const props = defineProps<{
   board: Board
   lastMoveIndex: number | null
+  /** Cells of the last play's main word (incl. existing tiles it reused); highlighted with the last move. */
+  lastWordCells?: Coord[]
   selection: { anchor: Coord; dir: Direction } | null
   previewTiles: PlacedTile[]
   previewError: boolean
@@ -17,6 +19,8 @@ const emit = defineEmits<{ 'cell-click': [coord: Coord] }>()
 
 const idx = Array.from({ length: BOARD_SIZE }, (_, i) => i)
 const colLabels = idx.map((i) => String.fromCharCode(65 + i))
+
+const lastWordSet = computed(() => new Set((props.lastWordCells ?? []).map((c) => c.row * BOARD_SIZE + c.col)))
 
 const previewMap = computed(() => {
   const m = new Map<number, PlacedTile>()
@@ -46,7 +50,7 @@ function arrowFor(r: number, c: number): Direction | null {
             v-for="(cell, c) in row"
             :key="c"
             :cell="cell"
-            :last="lastMoveIndex !== null && cell.moveIndex === lastMoveIndex"
+            :last="(lastMoveIndex !== null && cell.moveIndex === lastMoveIndex) || lastWordSet.has(r * BOARD_SIZE + c)"
             :preview="previewMap.get(r * BOARD_SIZE + c) ?? null"
             :arrow="arrowFor(r, c)"
             :error="previewError"

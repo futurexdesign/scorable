@@ -18,7 +18,19 @@ async function boot() {
   const loader = import.meta.env.DEV ? fixtures[location.hash] : undefined
   const root = loader ? (await loader()).default : App
   const vuetify = createVuetify({
-    theme: { defaultTheme: 'light' },
+    theme: {
+      defaultTheme: 'light',
+      themes: {
+        light: {
+          colors: {
+            primary: '#2f4a3c',
+            secondary: '#b79d5e',
+            background: '#f6f1e4',
+            surface: '#fffaf0',
+          },
+        },
+      },
+    },
   })
   createApp(root).use(createPinia()).use(vuetify).mount('#app')
 }
