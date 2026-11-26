@@ -1,0 +1,49 @@
+/* Scorable board + tile look. All colours are CSS variables so themes can override. */
+.sb-board-wrap {
+  --sb-felt: #2f4a3c;
+  --sb-square: #dfe6d6;
+  --sb-square-edge: #c3cdb8;
+  --sb-tw: #b8432f;
+  --sb-dw: #e29a8f;
+  --sb-tl: #2e6f8e;
+  --sb-dl: #9cc7dc;
+  --sb-prem-ink-dark: #fff6ee;
+  --sb-prem-ink-light: #3a2420;
+  --sb-label: #4b5a4f;
+  --sb-tile-top: #fbf3dc;
+  --sb-tile-bottom: #ead9a8;
+  --sb-tile-edge: #b79d5e;
+  --sb-tile-ink: #2b2218;
+  --sb-blank-ink: #9a3b2c;
+  --sb-last: #f2a900;
+  --sb-error: #c62828;
+  --sb-arrow: #1f2d26;
+  --sb-arrow-ink: #fff;
+  --sb-focus: #1565c0;
+}
+:where(.v-theme--dark) .sb-board-wrap {
+  --sb-felt: #16241d;
+  --sb-square: #3b4a40;
+  --sb-square-edge: #2a362e;
+  --sb-tw: #a53a29;
+  --sb-dw: #8a4b45;
+  --sb-tl: #27607c;
+  --sb-dl: #3f6e84;
+  --sb-label: #a9b8ad;
+  --sb-tile-top: #f3e8c8;
+  --sb-tile-bottom: #d9c48a;
+  --sb-last: #ffc933;
+  --sb-arrow: #fff;
+  --sb-arrow-ink: #16241d;
+}
+
+.sb-tile-face {
+  background: linear-gradient(155deg, var(--sb-tile-top), var(--sb-tile-bottom));
+  border-radius: 14%;
+  box-shadow:
+    inset 0 0.08em 0 rgba(255, 255, 255, 0.75),
+    inset 0 -0.1em 0 rgba(120, 90, 30, 0.35),
+    0 0 0 1px var(--sb-tile-edge),
+    0 0.12em 0.22em rgba(0, 0, 0, 0.4);
+  color: var(--sb-tile-ink);
+}
