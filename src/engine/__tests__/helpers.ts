@@ -38,3 +38,25 @@ export function play(
 export const pass = (playerId: string): Move => ({ type: 'pass', playerId, at: 0 })
 export const exchange = (playerId: string): Move => ({ type: 'exchange', playerId, at: 0 })
 export { coordLabel }
+
+// --- Added by Task B ---
+import type { GameState, Player } from '../types'
+
+/** Players with id === name, e.g. players('a', 'b'). */
+export function players(...ids: string[]): Player[] {
+  return ids.map((id) => ({ id, name: id.toUpperCase() }))
+}
+
+/** A minimal GameState for engine tests. */
+export function gameState(ps: Player[], moves: Move[], overrides: Partial<GameState> = {}): GameState {
+  return {
+    version: 1, id: 'g1', startedAt: 1000, endedAt: 2000, players: ps, moves,
+    status: 'playing', endAdjustments: null, wentOutId: null, remainingRacks: null,
+    ...overrides,
+  }
+}
+
+/** Attach words (text, main?) to a hand-built play; cells/scores are dummies. */
+export function withWords(move: PlayMove, words: Array<[string, boolean]>): PlayMove {
+  return { ...move, words: words.map(([word, main]) => ({ word, main, cells: [], score: 0, valid: true })) }
+}
