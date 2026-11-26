@@ -177,6 +177,7 @@ const canPlay = computed(() => !!okPreview.value)
       label="Word"
       autocomplete="off"
       autocapitalize="characters"
+      autocorrect="off"
       spellcheck="false"
       density="comfortable"
       variant="outlined"
@@ -209,6 +210,7 @@ const canPlay = computed(() => !!okPreview.value)
           :aria-disabled="t.existing"
           :aria-pressed="t.existing ? undefined : t.blank"
           :aria-label="t.existing ? `${t.letter}, already on the board` : t.blank ? `${t.letter}, blank` : `${t.letter}, tap to mark as blank`"
+          @mousedown.prevent
           @click="toggleBlank(t.index)"
         >
           <span class="row-letter">{{ t.letter }}</span>
@@ -290,16 +292,16 @@ const canPlay = computed(() => !!okPreview.value)
 .tile-row-wrap { margin-top: 6px; }
 .tile-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 2px; }
 .row-tile {
-  position: relative; width: 34px; height: 34px; padding: 0; border: 0;
+  position: relative; width: 44px; height: 44px; padding: 0; border: 0;
   cursor: pointer; font: inherit;
 }
 .row-tile:focus-visible { outline: 2px solid var(--sb-focus, #1e88e5); outline-offset: 2px; }
 .row-letter {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-family: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', serif; font-weight: 800; font-size: 19px;
+  font-family: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', serif; font-weight: 800; font-size: 24px;
   padding: 0 3px 3px 0;
 }
-.row-value { position: absolute; right: 3px; bottom: 2px; font: 700 9px/1 system-ui, sans-serif; }
+.row-value { position: absolute; right: 3px; bottom: 2px; font: 700 11px/1 system-ui, sans-serif; }
 .row-tile--blank .row-letter { color: var(--sb-blank-ink); font-weight: 600; }
 .row-tile--blank { box-shadow: inset 0 0 0 2px rgba(154, 59, 44, 0.55), 0 0 0 1px var(--sb-tile-edge); }
 .row-tile--existing { opacity: 0.45; cursor: default; box-shadow: 0 0 0 1px var(--sb-tile-edge); }

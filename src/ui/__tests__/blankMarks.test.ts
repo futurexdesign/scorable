@@ -9,6 +9,7 @@ const withCat = buildBoard([play('p1', 'H8', 'across', 'CAT')])
 describe('normalizeLetters', () => {
   it('uppercases letters', () => expect(normalizeLetters('caTs')).toBe('CATS'))
   it('keeps non-letters so the engine can report them', () => expect(normalizeLetters('c a1')).toBe('C A1'))
+  it('drops trailing whitespace (e.g. from a keyboard suggestion)', () => expect(normalizeLetters('cats ')).toBe('CATS'))
 })
 
 describe('composeTyped', () => {

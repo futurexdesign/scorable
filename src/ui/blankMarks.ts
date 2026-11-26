@@ -13,9 +13,9 @@ export interface TileSlot {
   value: number
 }
 
-/** Typing is case-insensitive: show and keep everything uppercase. Non-letters are kept for the engine to reject. */
+/** Typing is case-insensitive: show and keep everything uppercase. Trailing whitespace (e.g. a keyboard suggestion's space) is dropped; other non-letters are kept for the engine to reject. */
 export function normalizeLetters(input: string): string {
-  return input.toUpperCase()
+  return input.trimEnd().toUpperCase()
 }
 
 /** Uppercase everywhere except the marked blank positions, which become lowercase. */
