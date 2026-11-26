@@ -1,5 +1,6 @@
 /* Scorable board + tile look. All colours are CSS variables so themes can override. */
-.sb-board-wrap {
+.sb-board-wrap,
+.word-entry {
   --sb-felt: #2f4a3c;
   --sb-square: #dfe6d6;
   --sb-square-edge: #c3cdb8;
@@ -21,7 +22,8 @@
   --sb-arrow-ink: #fff;
   --sb-focus: #1565c0;
 }
-:where(.v-theme--dark) .sb-board-wrap {
+:where(.v-theme--dark) .sb-board-wrap,
+:where(.v-theme--dark) .word-entry {
   --sb-felt: #16241d;
   --sb-square: #3b4a40;
   --sb-square-edge: #2a362e;
